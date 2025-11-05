@@ -1,0 +1,226 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #1B1F1E, #2C3E2F); /* Forest charcoal */
+  --card-glass: rgba(255, 255, 255, 0.05);
+  --accent: #00FFAB;         /* Neon mint green */
+  --text-light: #F0F0F0;     /* Light gray-white */
+  --hover-accent: #A3F7BF;   /* Soft mint glow */
+  --muted: #7D8F8A;          /* Moss gray */
+  --blur: 25px;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.internships-heading, .course-heading{
+  text-align: center;
+  font-size: larger;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+
+body {
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-light);
+  line-height: 1.6;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+ul{
+  text-decoration: none;
+  
+}
+
+/* Navigation */
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  background-color: var(--card-glass);
+  backdrop-filter: blur(var(--blur));
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+nav ul li {
+  margin: 0 15px;
+  text-decoration: none;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: var(--hover-accent);
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.hero-left {
+  flex: 1;
+  text-align: center;
+}
+
+.profile-pic {
+  width: 220px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 30%;
+  border: 3px solid var(--accent);
+}
+
+.hero-right {
+  flex: 1;
+  padding-right: 40px;
+  text-align: right;
+}
+
+.hero-right h1,
+.hero-right h2 {
+  color: var(--text-light);
+}
+
+/* Resume Button */
+.resume-btn {
+  background-color: var(--accent);
+  color: #0F0F1A;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.resume-btn:hover {
+  background-color: var(--hover-accent);
+  color: var(--text-light);
+}
+
+/* Glassmorphism Sections */
+section {
+  margin-bottom: 40px;
+  padding: 20px;
+  background-color: var(--card-glass);
+  backdrop-filter: blur(var(--blur));
+  border-radius: 12px;
+}
+
+section h3 {
+  margin-bottom: 10px;
+  color: var(--text-light);
+}
+
+/* Skills */
+.skills-list {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.skill-item {
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.6s ease-out;
+  margin-bottom: 8px;
+}
+
+.skill-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 50px;
+}
+
+footer h4 {
+  margin-bottom: 10px;
+  color: var(--text-light);
+}
+
+footer a {
+  margin: 0 10px;
+  transition: transform 0.3s ease;
+  color: var(--muted);
+}
+
+footer a:hover {
+  transform: scale(1.2);
+  color: var(--hover-accent);
+}
+
+/* Floating Icons */
+.floating-icons {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-icons img {
+  position: fixed;
+  width: 120px;
+  opacity: 0.15;
+  animation: float 12s infinite ease-in-out;
+}
+
+/* Individual Icon Positions */
+.icon-js { top: 20%; left: 15%; animation-delay: 0s; }
+.icon-python { top: 60%; right: 20%; animation-delay: 1s; }
+.icon-html { bottom: 15%; left: 10%; animation-delay: 2s; }
+.icon-css { top: 25%; right: 15%; animation-delay: 3s; }
+.icon-mysql { bottom: 70%; right: 15%; animation-delay: 4s; }
+.icon-java { top: 40%; left: 55%; animation-delay: 5s; }
+.icon-Mongodb{top:30%; right: 55%; animation-delay: 6s;}
+.icon-Book{top:65%; left:30%; animation-delay: 7s; }
+.icon-certificate{bottom:40%; right:25%; animation-delay: 7s;}
+.icon-GraduationCap{top:55%; right:85%; animation-delay: 7s;}
+
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-right {
+    padding-right: 0;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .resume-btn {
+    font-size: 16px;
+    padding: 12px 24px;
+  }
+
+  .floating-icons img {
+    width: 80px;
+  }
+}
